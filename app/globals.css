@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #f2f2f2;
+  --color-muted: rgba(242, 242, 242, 0.55);
+  --color-faded: rgba(242, 242, 242, 0.35);
+  --color-accent: #00b6b6;
+  --color-border: rgba(242, 242, 242, 0.08);
+  --color-border-hover: rgba(242, 242, 242, 0.18);
+  --color-card: rgba(242, 242, 242, 0.03);
+  --color-card-hover: rgba(242, 242, 242, 0.06);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar { width: 0px; }
+body { scrollbar-width: none; }
+
+/* Selection */
+::selection {
+  background: rgba(0, 182, 182, 0.3);
+  color: #fff;
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Scroll line pulse */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Preloader pulse */
+@keyframes preloaderPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Testimonial text entrance */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Revolving Tag Glow Animation */
+@property --tag-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-tag-angle {
+  to { --tag-angle: 360deg; }
+}
+
+/* Custom cursor hide on mobile */
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* Hero Portrait — Laura Gonzalez inspired */
+.hero-portrait-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  mix-blend-mode: lighten;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  /* transform: scaleX(-1); */
+  filter: grayscale(100%) contrast(1.0) brightness(1.2);
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at center center, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 90% at center center, black 30%, transparent 80%);
+}
+
+/* Mobile portrait adjustments */
+@media (max-width: 768px) {
+  .hero-portrait-img {
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at center center, black 20%, transparent 70%);
+    mask-image: radial-gradient(ellipse 80% 60% at center center, black 20%, transparent 70%);
+  }
+}
